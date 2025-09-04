@@ -1,0 +1,25 @@
+#G
+─[ibrahim-mohsen@B5M] ~
+╰─$ su user2
+Password:
+user2@B5M:/home/ibrahim-mohsen$ cd
+user2@B5M:~$ la -l -t user_dir/ #h
+total 0
+-rw-r--r-- 1 root root 0 Jul 28 16:38 hello.c
+-rw-r--r-- 1 root root 0 Jul 28 16:38 hello.h
+-rw-r--r-- 1 root root 0 Jul 28 16:38 main.c
+-rw-r--r-- 1 root root 0 Jul 28 16:38 main.h
+user2@B5M:~$ sudo chown -R user2 user_dir/ #i
+user2@B5M:~$ la -l -t user_dir/  #j
+total 0
+-rw-r--r-- 1 user2 root 0 Jul 28 16:38 hello.c
+-rw-r--r-- 1 user2 root 0 Jul 28 16:38 hello.h
+-rw-r--r-- 1 user2 root 0 Jul 28 16:38 main.c
+-rw-r--r-- 1 user2 root 0 Jul 28 16:38 main.h
+user2@B5M:~$ grep -ri "file" user_dir/ #k
+user2@B5M:~$ rm user_dir/*.c #l
+user2@B5M:~$ la -l -t user_dir/
+total 0
+-rw-r--r-- 1 user2 root 0 Jul 28 16:38 hello.h
+-rw-r--r-- 1 user2 root 0 Jul 28 16:38 main.h
+

@@ -1,0 +1,14 @@
+To make the script globaly reachable 
+method 1:
+	create an alias for the script execution 
+		1. open the .bash_aliases file located with any text editor for example 
+			$ nano ~/.bash_aliases 
+		2. Alias the exection command in the bash_aliases file simply write this in the file 
+			$ alias userdef='bash <absolute path to the script>/userdef.bash' 
+		3.Source the .bashrc file again in your terminal so the changes take effect immediately use 
+			$ source ~/.bashrc             or the abbreviated form                $ . ~/.bashrc	
+method 2: 
+	move or copy  the script to the  bin deirectory
+		$ sudo cp <absolute path to the script>/userdef /usr/bin   
+   	no need to source the .bashrc or the .profile again as we didn't create a new bin directory just moved the script to an exisiting one 
+						

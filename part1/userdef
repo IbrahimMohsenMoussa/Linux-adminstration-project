@@ -1,0 +1,48 @@
+#!/bin/bash
+
+# Check for sudo/root
+if [[ "$UID" -ne 0 ]]; then
+    echo "Error: Please run this script with sudo or as root."
+    exit 1
+fi
+
+# Check arguments
+if [[ $# -ne 3 ]]; then
+    echo "Usage: $0 <username> <userpass> <groupname>"
+    exit 2
+fi
+
+USERNAME="$1"
+USERPASS="$2"
+GROUPNAME="$3"
+
+
+echo "Arguments entered:"
+echo "Username: $USERNAME"
+echo "Password: $USERPASS"
+echo "Groupname: $GROUPNAME"
+
+# Create group with GID=200
+groupadd -g 200 "$GROUPNAME"
+
+# Create user with home directory and shell and assign it primary group to the entered group
+useradd -m -s /bin/bash -g "$GROUPNAME" "$USERNAME"
+
+# Set password without prompt
+echo "${USERNAME}:${USERPASS}" | chpasswd
+
+# Show user info
+echo "User info after creation:"
+id "$USERNAME"
+
+# Add user to the new group
+usermod -aG "$GROUPNAME" "$USERNAME"
+
+echo "User info after adding to new group:"
+id "$USERNAME"
+
+# Modify UID and primary group
+usermod -u 1600 -g "$GROUPNAME" "$USERNAME"
+
+echo "User info after setting UID and primary group:"
+id "$USERNAME"
